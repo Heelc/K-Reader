@@ -168,6 +168,7 @@ import io.legado.app.feature.reader.core.transition.ReaderTurnDirection
 import io.legado.app.feature.reader.core.transition.ReaderViewportLayerPolicy
 import io.legado.app.feature.reader.core.transition.ioscurl.gesture.CurlTouchKind
 import io.legado.app.feature.reader.core.transition.transforms
+import io.legado.app.feature.reader.platform.IReaderCanvasConfig
 import io.legado.app.feature.reader.platform.ReaderAndroidPaintFactory
 import io.legado.app.feature.reader.platform.ReaderBookmarkBadgeRenderer
 import io.legado.app.feature.reader.platform.ReaderPageDecorationDrawCache
@@ -2206,6 +2207,7 @@ private fun ScrollPageStack(
         // graphicsLayer 变换，draw 块不执行。相邻页的 y 是栈坐标，整画布随层平移偏移。
         val window = windowProvider()
         val current = window.current ?: return@Canvas
+        IReaderCanvasConfig.applyTo(drawContext.canvas.nativeCanvas)
         // 位图加载完成只让这一块重新记录（不重组），灰占位随下一次记录换成真图。
         val imagesForDraw = pageImages
         val activeSelection = selectionProvider()
@@ -3053,6 +3055,7 @@ private fun ReaderPageCanvas(
         // Read inside the page's RenderNode, so a resume invalidates the cached body itself.
         redrawSignal.value
         val native = drawContext.canvas.nativeCanvas
+        IReaderCanvasConfig.applyTo(native)
         isolatedBackgroundImage?.takeIf { drawBackground }?.let {
             drawPageBackgroundImage(it, backgroundImageAlpha)
         }
@@ -3379,7 +3382,9 @@ private fun ReaderPageDecorationOverlay(page: ReaderPage, modifier: Modifier) {
         listOfNotNull(page.decoration.header, page.decoration.footer).associateWith(::createTipPaint)
     }
     Canvas(modifier) {
-        drawPageDecoration(drawContext.canvas.nativeCanvas, page, tipPaints, badgeImage)
+        val native = drawContext.canvas.nativeCanvas
+        IReaderCanvasConfig.applyTo(native)
+        drawPageDecoration(native, page, tipPaints, badgeImage)
     }
 }
 
