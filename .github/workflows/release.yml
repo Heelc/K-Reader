@@ -1,0 +1,24 @@
+name: 同步应用更新清单
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-manifests
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 同步正式版和测试版
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/publish-update-manifest.sh
