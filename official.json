@@ -1,0 +1,19 @@
+{
+  "tag_name": "3.26.34",
+  "name": "K-Reader 3.26.34 · 掌阅 Ocean 6 Pro",
+  "body": "K-Reader 首个独立维护版本，适用于掌阅 Ocean 6 Pro（ARM64）。\n\n- 启动检查、手动检查和版本日志均使用 Heelc/K-Reader 的 GitHub Releases。\n- 选中「水波纹」后，触控和音量键翻页即时生效，设置会显示当前动画。\n- 使用与 3.26.33-Ocean6Pro-r2 相同的包名和签名。已安装该版的用户可直接覆盖安装，保留书源、书架和阅读进度。\n",
+  "prerelease": false,
+  "created_at": "2026-12-09T04:41:32Z",
+  "assets": [
+    {
+      "browser_download_url": "https://github.com/Heelc/K-Reader/releases/download/3.26.34/K-Reader-3.26.34-core-arm64-v8a.apk",
+      "content_type": "application/vnd.android.package-archive",
+      "created_at": "2026-12-09T04:45:34Z",
+      "download_count": 0,
+      "id": 853755278,
+      "name": "K-Reader-3.26.34-core-arm64-v8a.apk",
+      "state": "uploaded",
+      "url": "https://api.github.com/repos/Heelc/K-Reader/releases/assets/853755278"
+    }
+  ]
+}
